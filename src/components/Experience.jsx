@@ -1,24 +1,31 @@
 import React from 'react';
-import { timeline } from '../data/portfolioData';
+import { experience } from '../data/portfolioData';
 
 export default function Experience() {
   return (
-    <section className="section-shell split-section" id="experience">
-      <div>
-        <p className="section-label">Experience</p>
-        <h2>What I have been working on.</h2>
-      </div>
-      <div className="timeline">
-        {timeline.map((item) => (
-          <article className="timeline-item" key={item.title}>
-            <span className="timeline-dot" />
-            <div>
-              <time>{item.period}</time>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </div>
-          </article>
-        ))}
+    <section className="section" id="experience">
+      <div className="container">
+        <header className="section-header">
+          <p className="section-kicker">02 / Experience</p>
+          <h2>Experience</h2>
+        </header>
+
+        <div className="surface-panel">
+          <div className="experience-list">
+            {experience.map((item) => (
+              <article className="experience-row" key={`${item.period}-${item.role}`}>
+                <div className="experience-meta">
+                  <time>{item.period}</time>
+                  <span>{item.org}</span>
+                </div>
+                <div className="experience-body">
+                  <h3>{item.role}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

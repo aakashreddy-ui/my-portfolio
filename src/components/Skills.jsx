@@ -1,25 +1,25 @@
 import React from 'react';
-import { skills } from '../data/portfolioData';
+import { stackIndex } from '../data/portfolioData';
 
 export default function Skills() {
   return (
-    <section className="section-shell skills-section" id="skills">
-      <div className="section-heading">
-        <p className="section-label">Skills</p>
-        <h2>Tools I use to build websites.</h2>
-      </div>
-      <div className="skills-grid">
-        {skills.map((group) => (
-          <article className="skill-panel" key={group.title}>
-            <h3>{group.title}</h3>
-            <p>{group.note}</p>
-            <div className="tag-list">
-              {group.items.map((skill) => (
-                <span key={skill}>{skill}</span>
-              ))}
-            </div>
-          </article>
-        ))}
+    <section className="section" id="stack">
+      <div className="container">
+        <header className="section-header">
+          <p className="section-kicker">03 / Stack</p>
+          <h2>Technical Stack</h2>
+        </header>
+
+        <div className="surface-panel">
+          <dl className="stack-index">
+            {stackIndex.map((row) => (
+              <div className="stack-row" key={row.group}>
+                <dt>{row.group}</dt>
+                <dd>{row.items.join(', ')}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );

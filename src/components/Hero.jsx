@@ -1,52 +1,66 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
-import { emailUrl, githubUrl, linkedinUrl, availability, heroHeadline, heroSubtext, currentFocus, proofPoints } from '../data/portfolioData';
+import {
+  email,
+  githubUrl,
+  heroEyebrow,
+  heroHeadline,
+  heroSubtext,
+  linkedinUrl,
+  resumeUrl,
+} from '../data/portfolioData';
+import { copyToClipboard } from '../utils/clipboard';
 
 export default function Hero() {
+  const [copied, setCopied] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const handleCopyEmail = async () => {
+    const ok = await copyToClipboard(email);
+    if (!ok) return;
+    setCopied(true);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
-    <section className="hero section-shell" id="top">
-      <div className="hero-copy">
-        <p className="availability">{availability}</p>
+    <section className="hero" id="top">
+      <div className="container">
+        <p className="hero-eyebrow">{heroEyebrow}</p>
         <h1>{heroHeadline}</h1>
-        <p className="hero-text">{heroSubtext}</p>
+        <p className="hero-lead">{heroSubtext}</p>
         <div className="hero-actions">
-          <a className="button primary" href="#work">
-            Explore selected work <Icon name="arrow" />
+          <a className="btn-primary" href="#work">
+            Explore Work <Icon name="arrowDown" />
           </a>
+          <a className="btn-secondary" href={githubUrl} target="_blank" rel="noreferrer">
+            GitHub <Icon name="arrowUpRight" />
+          </a>
+          <a className="btn-secondary" href={linkedinUrl} target="_blank" rel="noreferrer">
+            LinkedIn <Icon name="arrowUpRight" />
+          </a>
+          <button
+            type="button"
+            className={`btn-secondary ${copied ? 'is-copied' : ''}`}
+            onClick={handleCopyEmail}
+            aria-live="polite"
+          >
+            <Icon name={copied ? 'check' : 'copy'} />
+            {copied ? 'Copied' : 'Copy Email'}
+          </button>
+          {resumeUrl && (
+            <a className="btn-secondary" href={resumeUrl} target="_blank" rel="noreferrer">
+              Resume <Icon name="arrowUpRight" />
+            </a>
+          )}
         </div>
-        <div className="hero-socials" aria-label="Professional profiles">
-          <a href={githubUrl} target="_blank" rel="noreferrer">GitHub</a>
-          <a href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>
-        </div>
-        <dl className="proof-points" aria-label="Portfolio highlights">
-          {proofPoints.map(([value, label]) => (
-            <div key={label}>
-              <dt>{value}</dt>
-              <dd>{label}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
-      <aside className="hero-dossier" aria-label="Developer profile summary">
-        <div className="dossier-topline">
-          <span>AR</span>
-          <p>Developer profile</p>
-        </div>
-        <div className="dossier-core">
-          <p>Based in</p>
-          <strong>Hyderabad<br />India</strong>
-        </div>
-        <div className="dossier-rule" />
-        <div className="dossier-focus">
-          <span>Building with</span>
-          <strong>{currentFocus}</strong>
-        </div>
-        <div className="dossier-tags" aria-label="Current capabilities">
-          <span>Frontend</span>
-          <span>Backend</span>
-          <span>Product UI</span>
-        </div>
-      </aside>
     </section>
   );
 }

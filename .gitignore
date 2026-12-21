@@ -1,2 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
 # Local Netlify folder
 .netlify
+
+# Environment files
+.env
+.env.*

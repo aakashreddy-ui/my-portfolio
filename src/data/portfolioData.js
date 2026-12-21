@@ -1,168 +1,185 @@
-import shopSphereImage from '../../images/shopsphere-preview.png';
-import streamingPortfolioImage from '../../images/streaming-portfolio-preview.png';
-import travelTripImage from '../../images/traveltrip-preview.png';
+import digitalHeroesImage from '../../images/digitalheroes-preview.png';
 import jayabheriImage from '../../images/jayabheri-preview.png';
-import digitalHeroesImage from '../../images/digitalheroes-home.png';
-import todoWebsiteImage from '../../images/todo-website.png';
-import portfolioImage from '../../images/home.png';
+import shopSphereImage from '../../images/shopsphere-preview.png';
+import travelTripImage from '../../images/traveltrip.png';
+import streamingPortfolioImage from '../../images/streaming-portfolio-preview.png';
 
 export const email = 'aakashreddy025@gmail.com';
 export const emailUrl = `mailto:${email}`;
-export const whatsappUrl =
-  'https://wa.me/916301612731?text=Hi%20Aakash%20Reddy!%20I%20saw%20your%20portfolio.';
 export const githubUrl = 'https://github.com/aakashreddy-ui';
 export const linkedinUrl = 'https://www.linkedin.com/in/aakash-reddy-b048a1223/';
+export const whatsappUrl =
+  'https://wa.me/916301612731?text=Hi%20Aakash%20Reddy!%20I%20saw%20your%20portfolio.';
 
-export const navItems = ['Work', 'Writing', 'About', 'Skills', 'Experience', 'Contact'];
+// TODO: Place your resume PDF in /public/resume.pdf and set this to '/resume.pdf' to display the Resume link in the hero.
+export const resumeUrl = '';
 
-export const availability = 'Open to full-stack developer roles';
-export const heroHeadline = 'I build clear, responsive web experiences.';
+export const navItems = [
+  { label: 'Work', href: '#work' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'Contact', href: '#contact' },
+];
+
+export const heroEyebrow = 'Aakash Reddy · Hyderabad';
+export const heroHeadline = 'Full\u2011stack developer building fast web apps & clean interfaces.';
 export const heroSubtext =
-  'I am Aakash, a full-stack developer from Hyderabad. I work mainly with React and Node.js, turning ideas and requirements into web experiences people can actually use.';
-export const currentFocus = 'React interfaces, Node.js APIs, and useful product work';
+  'Working across React, TypeScript, Node.js, and Express—shipping full-stack platforms, checkout and booking flows, and responsive client sites.';
 
-export const proofPoints = [
-  ['07', 'live builds'],
-  ['React', 'frontend foundation'],
-  ['Open', 'to full-time roles'],
+export const featuredProjects = [
+  {
+    id: 'digital-heroes',
+    index: '01',
+    lead: true,
+    title: 'Digital Heroes',
+    category: 'Full-Stack Web App',
+    domain: 'digitalheroes.app',
+    viewportBg: '#090d14',
+    summary:
+      'Full-stack charity prize-draw platform with authenticated member accounts, Stripe membership checkout, and automated 5-score tracking.',
+    image: digitalHeroesImage,
+    imageAlt: 'Digital Heroes homepage showing subscription charity draw flow and prize pool breakdown',
+    problem:
+      'Charity prize draws need verified member accounts, accurate score entry, transparent charity splits, and reliable recurring billing in one place.',
+    built:
+      'Built the full-stack platform with a React and TypeScript frontend connected to Node.js and Express APIs. Added user authentication, Stripe membership payments, 5-score tracking, and interactive charity contribution controls.',
+    highlights: [
+      'Full-stack React and TypeScript frontend wired to Node.js and Express REST endpoints for accounts and score management.',
+      'Authenticated member sessions paired with Stripe subscription checkout and adjustable charity contribution splits.',
+      'Latest-5 Stableford score tracking with range and duplicate-date validation to keep draw entries consistent.',
+    ],
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'Stripe'],
+    liveUrl: 'https://digital-heroes1.netlify.app/',
+    // TODO: Replace with exact Digital Heroes GitHub repository URL
+    githubUrl: 'https://github.com/aakashreddy-ui?tab=repositories',
+  },
+  {
+    id: 'jayabheri-pinnacle',
+    index: '02',
+    title: 'Jayabheri — The Pinnacle',
+    category: 'Real-Estate Showcase',
+    domain: 'jayabheri-pinnacle.in',
+    viewportBg: '#0a0c0f',
+    summary:
+      'Responsive residential showcase for Kokapet towers with fast media delivery, floor-plan layouts, and direct private-tour enquiry.',
+    image: jayabheriImage,
+    imageAlt: 'Jayabheri — The Pinnacle landing page hero for residences in Kokapet, Hyderabad',
+    problem:
+      'Property showcase sites frequently lose buyers to heavy photography that stalls on mobile and enquiry forms buried beneath marketing copy.',
+    built:
+      'Built a responsive residential showcase for the Kokapet, Hyderabad towers with fast-loading media, clear floor-plan and amenity presentation, and a low-friction private-tour enquiry flow.',
+    highlights: [
+      'Responsive layout engineered for fast loading across high-resolution architectural photography on mobile and desktop.',
+      'Structured residence, floor-plan, amenity, and Kokapet location sections built for fast buyer scanning.',
+      'Direct private-tour and callback enquiry flows positioned cleanly at key decision points.',
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    liveUrl: 'https://jayabheri-the-pinnacle.netlify.app/',
+    // TODO: Replace with exact Jayabheri — The Pinnacle GitHub repository URL
+    githubUrl: 'https://github.com/aakashreddy-ui?tab=repositories',
+  },
+  {
+    id: 'shopsphere',
+    index: '03',
+    title: 'ShopSphere',
+    category: 'E-Commerce Storefront',
+    domain: 'shopsphere.app',
+    viewportBg: '#ffffff',
+    summary:
+      'React e-commerce storefront with synchronized category filtering, saved items, and live cart quantity and subtotal updates.',
+    image: shopSphereImage,
+    imageAlt: 'ShopSphere storefront displaying featured products with wishlist and cart counters',
+    problem:
+      'Catalog storefronts break down when category filters, saved items, and cart totals fall out of sync as users browse across views.',
+    built:
+      'Built a React storefront with centralized cart and wishlist state, instant category filtering, product browsing, and quantity/subtotal updates from catalog to checkout.',
+    highlights: [
+      'Centralized React state keeping catalog items, active category filters, wishlist counts, and cart totals in sync.',
+      'Instant client-side category filtering and saved-item toggles with zero page reloads.',
+      'Interactive cart flow supporting live quantity adjustments, item removal, and subtotal updates.',
+    ],
+    stack: ['React', 'Vite', 'CSS'],
+    liveUrl: 'https://shopsphere-by-aakash.netlify.app/',
+    // TODO: Replace with exact ShopSphere GitHub repository URL
+    githubUrl: 'https://github.com/aakashreddy-ui?tab=repositories',
+  },
+  {
+    id: 'travel-trip',
+    index: '04',
+    title: 'Travel Trip',
+    category: 'Multi-Step Booking Flow',
+    domain: 'traveltrip.app',
+    viewportBg: '#f2f5f9',
+    summary:
+      'Five-step React booking workflow covering traveller details, dates, guest counts, assistance options, validation, and confirmation.',
+    image: travelTripImage,
+    imageAlt: 'Travel Trip multi-step booking interface showing the Your Details step and sidebar progress',
+    problem:
+      'Long single-page trip forms lead to drop-offs and validation errors when travellers juggle personal info, dates, guest counts, and assistance options.',
+    built:
+      'Built a five-step React booking workflow managing traveller details, date selection, guest counters, travel assistance toggles, per-step form validation, and a final booking confirmation summary.',
+    highlights: [
+      'Five-step React booking workflow covering traveller details, date selection, guests, travel assistance, and confirmation.',
+      'Per-step form validation that blocks incomplete progression while preserving state when stepping back.',
+      'Responsive step indicator adapting cleanly from a desktop sidebar to a compact mobile progress view.',
+    ],
+    stack: ['React', 'JavaScript', 'CSS'],
+    liveUrl: 'https://traveltrip-app.netlify.app/',
+    // TODO: Verify exact Travel Trip GitHub repository URL is public
+    githubUrl: 'https://github.com/aakashreddy-ui/Travel-Trip-Project',
+  },
 ];
 
-export const skills = [
-  {
-    title: 'Frontend development',
-    note: 'I build responsive React interfaces with clear layouts, useful states, and simple user flows.',
-    items: ['React', 'TypeScript', 'JavaScript', 'HTML/CSS'],
-  },
-  {
-    title: 'Backend foundations',
-    note: 'I use Node.js, Express, and databases to connect the interface to practical APIs and stored data.',
-    items: ['Node.js', 'Express', 'MongoDB', 'MySQL', 'PHP', 'REST APIs'],
-  },
-  {
-    title: 'Tools for shipping',
-    note: 'I use Git, cloud services, payment tools, deployment platforms, and responsive QA to take a project from local work to a usable release.',
-    items: ['Git & GitHub', 'Netlify', 'Vercel', 'Stripe', 'Supabase', 'Render', 'WordPress', 'Responsive QA'],
-  },
-];
-
-export const projects = [
+export const experiments = [
   {
     title: 'Aakash Streaming Portfolio',
-    eyebrow: 'Netflix-inspired developer showcase',
-    description:
-      'A cinematic portfolio landing page with a red-and-black streaming aesthetic, bold hero typography, and a polished developer identity.',
+    domain: 'aakash-streaming.app',
+    viewportBg: '#07090e',
+    note: 'An experimental dark-mode portfolio prototype exploring streaming-style layout pacing and bold display typography.',
+    stack: ['React', 'CSS'],
     image: streamingPortfolioImage,
-    stack: ['React', 'Landing page', 'UI design'],
-    contribution: 'Designed and built the cinematic personal brand and landing experience inspired by the provided reference.',
-    link: 'https://aakashprototype-streaming.netlify.app/',
-  },
-  {
-    title: 'Jayabheri — The Pinnacle',
-    eyebrow: 'Luxury real-estate website',
-    description:
-      'A high-intent residential landing page that presents residences, amenities, location, and enquiry paths with a premium editorial feel.',
-    image: jayabheriImage,
-    stack: ['Responsive UI', 'Landing page', 'Conversion design'],
-    contribution: 'Built the responsive presentation and enquiry journey for a premium property.',
-    link: 'https://jayabheri-the-pinnacle.netlify.app/',
-  },
-  {
-    title: 'Digital Heroes',
-    eyebrow: 'Social impact landing page',
-    description:
-      'A mission-focused landing experience designed to communicate a charity-driven initiative and encourage participation.',
-    image: digitalHeroesImage,
-    stack: ['React', 'Landing page', 'Campaign UI'],
-    contribution: 'Designed and built the conversion-focused homepage for a purpose-driven project.',
-    link: 'https://digital-heroes1.netlify.app/',
-  },
-  {
-    title: 'Travel Trip',
-    eyebrow: 'Booking workflow',
-    description:
-      'A guided trip-planning flow that moves travellers through personal details, dates, guests, assistance, and confirmation.',
-    image: travelTripImage,
-    stack: ['React', 'Multi-step flow', 'Responsive UI'],
-    contribution: 'Built the multi-step booking flow from traveller details to confirmation.',
-    link: 'https://traveltrip-app.netlify.app/',
-    // codeLink: 'https://github.com/aakashreddy-ui/Travel-Trip-Project',
-  },
-  {
-    title: 'ShopSphere',
-    eyebrow: 'E-commerce experience',
-    description:
-      'A storefront with category browsing, saved items, and cart interactions built around a straightforward shopping flow.',
-    image: shopSphereImage,
-    stack: ['React', 'Product UI', 'Cart flow'],
-    contribution: 'Designed and built the storefront experience from browsing to cart.',
-    link: 'https://shopsphere-by-aakash.netlify.app/',
-    featured: true,
+    imageAlt: 'Aakash Streaming Portfolio dark-mode prototype cover screen',
+    liveUrl: 'https://aakash-streaming-portfolio.netlify.app/',
+    // TODO: Replace with exact Aakash Streaming Portfolio GitHub repository URL
+    githubUrl: 'https://github.com/aakashreddy-ui?tab=repositories',
   },
 ];
 
-export const explorations = [
+export const experience = [
   {
-    title: 'Todo List App',
-    eyebrow: 'Productivity app',
-    description: 'A responsive task-management interface built around everyday task states and a clean, usable layout.',
-    image: todoWebsiteImage,
-    stack: ['React', 'TypeScript', 'Responsive UI'],
-    contribution: 'Built task states and a responsive everyday workflow.',
-    link: 'https://aakash-todolist-app.netlify.app/',
-    status: 'Earlier build',
+    period: '2026 — Present',
+    role: 'Independent Full-Stack Projects',
+    org: 'Hyderabad',
+    body: 'Building and shipping full-stack web applications end-to-end with React, TypeScript, Node.js, Express, and relational/NoSQL databases—covering authentication, Stripe checkout flows, REST APIs, and production deployment.',
   },
   {
-    title: 'Previous Portfolio Iteration',
-    eyebrow: 'Archived personal website',
-    description: 'An earlier React portfolio iteration showing the progression from a personal site to a component-based product.',
-    image: portfolioImage,
-    stack: ['React', 'Vite', 'CSS'],
-    contribution: 'Designed and built an earlier component-based portfolio iteration.',
-    link: 'https://aakashreddy.in/',
-    // codeLink: 'https://github.com/aakashreddy-ui/my-portfolio',
-  },
-];
-
-export const blogPosts = [
-  {
-    category: 'Frontend',
-    title: 'Designing React components that stay easy to use',
-    excerpt: 'A practical look at component responsibilities, data flow, and the choices that keep React interfaces understandable.',
-    content: ['A React component is easier to maintain when it owns one clear responsibility and receives only the data it needs.', 'I start by mapping the user flow, then keep state close to the interaction that owns it. Shared state is introduced only when multiple parts of the experience genuinely depend on it.', 'This keeps the interface easier to test, adjust, and extend as the product grows.'],
-    tags: ['React', 'Component design', 'UI architecture'],
-  },
-  {
-    category: 'Backend',
-    title: 'Building a REST API with Node.js and Express from scratch',
-    excerpt: 'A concise look at route maps, middleware, validation, and the choices that keep a small API understandable.',
-    content: ['A small API is easiest to maintain when its route map is predictable: resources get clear names, controllers stay focused, and middleware handles cross-cutting concerns.', 'I validate request data at the boundary before it reaches business logic. This keeps error responses consistent and makes the happy path much easier to read.', 'Starting with a simple folder structure and a few tested endpoints leaves room to grow without hiding the application behind unnecessary abstractions.'],
-    tags: ['Node.js', 'Express', 'MongoDB'],
-  },
-  {
-    category: 'Backend',
-    title: 'Debugging a broken MongoDB query: a walkthrough',
-    excerpt: 'A debugging story about checking stored data, schema assumptions, and query types before guessing.',
-    content: ['When a query returns no results, I first inspect an actual stored document. Assumptions about field names, nesting, and value types are often the real problem.', 'Next I reduce the query to one condition and test it directly. Adding filters back one at a time shows exactly which assumption breaks the match.', 'This process is slower than guessing for the first minute, but much faster than changing several layers of code without evidence.'],
-    tags: ['MongoDB', 'Debugging', 'Backend'],
-  },
-];
-
-export const timeline = [
-  {
-    title: 'Independent full-stack projects',
-    period: '2026 — present',
-    body: 'I am currently building complete web projects, from the first screen to the data and API work behind it. My main tools are React, Node.js, REST APIs, and responsive CSS.',
-  },
-  {
-    title: 'Junior Web Developer Intern',
     period: '2025',
-    body: 'During my 2025 internship, I worked across six web technologies: HTML, CSS, JavaScript, PHP, WordPress, and Wix. I also worked with designers and adjusted pages based on client requirements.',
+    role: 'Junior Web Developer Intern',
+    org: 'CheckBox · Hyderabad',
+    body: 'Built and maintained responsive client interfaces using HTML, CSS, JavaScript, and Bootstrap. Customized WordPress and Wix sites and collaborated directly with designers to ship client change requests.',
   },
   {
-    title: 'B.Tech, Computer Science & Engineering',
     period: '2021 — 2025',
-    body: 'CSI-Wesley Institute of Technology & Sciences, affiliated to JNTUH.',
+    role: 'B.Tech in Computer Science & Engineering',
+    org: 'CSI-Wesley Institute of Technology & Sciences (JNTUH)',
+    body: 'Undergraduate degree in Computer Science and Engineering, focused on web development, data structures, databases, and software engineering fundamentals.',
   },
 ];
 
-export const services = ['React interfaces', 'Full-stack project builds', 'Responsive frontend work', 'WordPress updates'];
+export const stackIndex = [
+  {
+    group: 'Frontend',
+    items: ['React', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Bootstrap'],
+  },
+  {
+    group: 'Backend & Data',
+    items: ['Node.js', 'Express', 'REST APIs', 'MongoDB', 'MySQL', 'PHP', 'Supabase'],
+  },
+  {
+    group: 'Shipping & CMS',
+    items: ['Git & GitHub', 'Stripe', 'Netlify', 'Vercel', 'Render', 'WordPress', 'Wix'],
+  },
+];
+
+// Writing section is hidden in App.jsx until full code-backed walkthrough posts are ready.
+export const blogPosts = [];

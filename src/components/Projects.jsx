@@ -1,49 +1,273 @@
 import React from 'react';
+import BrowserFrame from './BrowserFrame';
 import Icon from './Icon';
-import { explorations, projects } from '../data/portfolioData';
+import { experiments, featuredProjects } from '../data/portfolioData';
 
-const allProjects = [...projects, ...explorations];
+function handleCardPointerMove(event) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+}
 
-function ProjectCard({ project, variant = 'featured' }) {
+function ProjectActions({ project, detailLabel, onSelect }) {
   return (
-    <article className={`project-card ${variant === 'exploration' ? 'exploration-card' : ''}`}>
-      <div className="project-image">
-        <img src={project.image} alt={`${project.title} project preview`} loading="lazy" decoding="async" />
-      </div>
-      <div className="project-content">
-        <span>{project.eyebrow}</span>
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
-        {project.contribution && <p className="project-contribution"><strong>Contribution</strong>{project.contribution}</p>}
-        <div className="project-stack">
-          {project.stack.map((item) => <small key={item}>{item}</small>)}
-        </div>
-        {(project.link || project.codeLink) && (
-          <div className="project-links">
-            {project.link && <a className="text-link" href={project.link} target="_blank" rel="noreferrer">View live project <Icon name="link" /></a>}
-            {project.codeLink && <a className="text-link" href={project.codeLink} target="_blank" rel="noreferrer">View project code <Icon name="code" /></a>}
-          </div>
-        )}
-        {project.status && <span className="project-status">{project.status}</span>}
-      </div>
-    </article>
+    <div className="showcase-actions">
+      <a
+        className="card-link card-link-primary"
+        href={project.liveUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`${project.title} live site`}
+      >
+        Live Site <Icon name="arrowUpRight" />
+      </a>
+      <a
+        className="card-link"
+        href={project.githubUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`${project.title} GitHub repository`}
+      >
+        GitHub <Icon name="arrowUpRight" />
+      </a>
+      <button
+        type="button"
+        className="showcase-detail-btn"
+        onClick={() => onSelect(project)}
+        aria-haspopup="dialog"
+      >
+        {detailLabel} <Icon name="arrowRight" />
+      </button>
+    </div>
   );
 }
 
-export default function Projects() {
+export default function Projects({ onSelectProject }) {
+  const [leadProject, ...secondaryProjects] = featuredProjects;
+  const gridProjects = secondaryProjects.slice(0, 2);
+  const wideProject = secondaryProjects[2];
+
   return (
-    <section className="section-shell" id="work">
-      <div className="section-heading project-heading">
-        <div>
-          <p className="section-label">Projects</p>
-          <h2>A few things I have built.</h2>
+    <section className="section" id="work">
+      <div className="container">
+        <header className="section-header">
+          <p className="section-kicker">01 / Selected Work</p>
+          <h2>Selected Work</h2>
+        </header>
+
+        <div className="showcase-stack-layout">
+          {leadProject && (
+            <article
+              className="showcase-card showcase-lead"
+              id={leadProject.id}
+              onPointerMove={handleCardPointerMove}
+            >
+              <div className="browser-stage">
+                <button
+                  type="button"
+                  className="showcase-media-btn"
+                  onClick={() => onSelectProject(leadProject)}
+                  aria-haspopup="dialog"
+                  aria-label={`Open ${leadProject.title} case study`}
+                >
+                  <BrowserFrame
+                    domain={leadProject.domain}
+                    image={leadProject.image}
+                    imageAlt={leadProject.imageAlt}
+                    viewportBg={leadProject.viewportBg}
+                    eager
+                    variant="lead"
+                  />
+                </button>
+              </div>
+
+              <div className="showcase-body showcase-lead-body">
+                <div className="showcase-lead-info">
+                  <p className="showcase-meta">
+                    <span className="project-index">{leadProject.index}</span>
+                    <span className="meta-sep">·</span>
+                    <span>{leadProject.category} · Lead Project</span>
+                  </p>
+                  <h3>
+                    <button
+                      type="button"
+                      className="project-title-btn"
+                      onClick={() => onSelectProject(leadProject)}
+                      aria-haspopup="dialog"
+                    >
+                      {leadProject.title}
+                    </button>
+                  </h3>
+                  <p className="showcase-summary">{leadProject.summary}</p>
+                </div>
+
+                <div className="showcase-lead-meta">
+                  <p className="showcase-stack">{leadProject.stack.join(', ')}</p>
+                  <ProjectActions
+                    project={leadProject}
+                    detailLabel="Case Study"
+                    onSelect={onSelectProject}
+                  />
+                </div>
+              </div>
+            </article>
+          )}
+
+          <div className="showcase-grid">
+            {gridProjects.map((project) => (
+              <article
+                className="showcase-card showcase-grid-card"
+                id={project.id}
+                key={project.id}
+                onPointerMove={handleCardPointerMove}
+              >
+                <div className="browser-stage">
+                  <button
+                    type="button"
+                    className="showcase-media-btn"
+                    onClick={() => onSelectProject(project)}
+                    aria-haspopup="dialog"
+                    aria-label={`Inspect ${project.title} project details`}
+                  >
+                    <BrowserFrame
+                      domain={project.domain}
+                      image={project.image}
+                      imageAlt={project.imageAlt}
+                      viewportBg={project.viewportBg}
+                      variant="grid"
+                    />
+                  </button>
+                </div>
+
+                <div className="showcase-body">
+                  <p className="showcase-meta">
+                    <span className="project-index">{project.index}</span>
+                    <span className="meta-sep">·</span>
+                    <span>{project.category}</span>
+                  </p>
+                  <h3>
+                    <button
+                      type="button"
+                      className="project-title-btn"
+                      onClick={() => onSelectProject(project)}
+                      aria-haspopup="dialog"
+                    >
+                      {project.title}
+                    </button>
+                  </h3>
+                  <p className="showcase-summary">{project.summary}</p>
+                  <p className="showcase-stack">{project.stack.join(', ')}</p>
+                  <ProjectActions
+                    project={project}
+                    detailLabel="Details"
+                    onSelect={onSelectProject}
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {wideProject && (
+            <article
+              className="showcase-card showcase-wide"
+              id={wideProject.id}
+              onPointerMove={handleCardPointerMove}
+            >
+              <div className="browser-stage browser-stage-wide">
+                <button
+                  type="button"
+                  className="showcase-media-btn"
+                  onClick={() => onSelectProject(wideProject)}
+                  aria-haspopup="dialog"
+                  aria-label={`Inspect ${wideProject.title} project details`}
+                >
+                  <BrowserFrame
+                    domain={wideProject.domain}
+                    image={wideProject.image}
+                    imageAlt={wideProject.imageAlt}
+                    viewportBg={wideProject.viewportBg}
+                    variant="wide"
+                  />
+                </button>
+              </div>
+
+              <div className="showcase-body showcase-wide-body">
+                <p className="showcase-meta">
+                  <span className="project-index">{wideProject.index}</span>
+                  <span className="meta-sep">·</span>
+                  <span>{wideProject.category}</span>
+                </p>
+                <h3>
+                  <button
+                    type="button"
+                    className="project-title-btn"
+                    onClick={() => onSelectProject(wideProject)}
+                    aria-haspopup="dialog"
+                  >
+                    {wideProject.title}
+                  </button>
+                </h3>
+                <p className="showcase-summary">{wideProject.summary}</p>
+                <p className="showcase-stack">{wideProject.stack.join(', ')}</p>
+                <ProjectActions
+                  project={wideProject}
+                  detailLabel="Details"
+                  onSelect={onSelectProject}
+                />
+              </div>
+            </article>
+          )}
         </div>
-        <p>
-          A mix of frontend and full-stack work, from an online store to a guided travel booking flow.
-        </p>
-      </div>
-      <div className="projects-grid">
-        {allProjects.map((project) => <ProjectCard project={project} key={project.title} />)}
+
+        <div className="experiments-block">
+          <p className="section-kicker experiments-label">Experiments</p>
+          {experiments.map((item) => (
+            <article
+              className="experiment-card"
+              key={item.title}
+              onPointerMove={handleCardPointerMove}
+            >
+              <a
+                className="experiment-media-link"
+                href={item.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Open ${item.title} live prototype`}
+              >
+                <BrowserFrame
+                  domain={item.domain}
+                  image={item.image}
+                  imageAlt={item.imageAlt}
+                  viewportBg={item.viewportBg}
+                  variant="compact"
+                />
+              </a>
+              <div className="experiment-body">
+                <h3>{item.title}</h3>
+                <p>{item.note}</p>
+                <span className="experiment-stack">{item.stack.join(', ')}</span>
+              </div>
+              <div className="experiment-links">
+                <a
+                  className="card-link card-link-primary"
+                  href={item.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Live <Icon name="arrowUpRight" />
+                </a>
+                <a
+                  className="card-link"
+                  href={item.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  GitHub <Icon name="arrowUpRight" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
