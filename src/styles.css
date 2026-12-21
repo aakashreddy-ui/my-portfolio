@@ -1438,8 +1438,7 @@ h3 {
   }
 
   .cmd-trigger {
-    height: 32px;
-    padding: 0 9px;
+    display: none;
   }
 
   .menu-toggle {
@@ -1523,8 +1522,16 @@ h3 {
 }
 
 @media (max-width: 640px) {
+  .section {
+    padding: 36px 0;
+  }
+
   .hero {
-    padding: 104px 0 26px;
+    padding: 88px 0 20px;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: 12px;
   }
 
   .hero h1 {
@@ -1533,8 +1540,28 @@ h3 {
     line-height: 1.08;
   }
 
+  .hero-lead {
+    margin-top: 14px;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+  }
+
   .hero-actions .btn-primary {
+    grid-column: 1 / -1;
     width: 100%;
+  }
+
+  .hero-actions .btn-secondary {
+    width: 100%;
+    padding: 0 6px;
+    font-size: 0.78rem;
+    gap: 4px;
+    white-space: nowrap;
   }
 
   .browser-stage,
@@ -1586,6 +1613,13 @@ h3 {
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-actions .btn-secondary {
+    padding: 0 5px;
+    font-size: 0.74rem;
   }
 }
 
