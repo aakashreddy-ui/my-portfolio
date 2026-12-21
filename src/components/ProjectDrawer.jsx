@@ -74,14 +74,16 @@ export default function ProjectDrawer({ project, onClose, disabledEscape }) {
             >
               Live Site <Icon name="arrowUpRight" />
             </a>
-            <a
-              className="card-link"
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub <Icon name="arrowUpRight" />
-            </a>
+            {project.githubUrl && (
+              <a
+                className="card-link"
+                href={project.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub <Icon name="arrowUpRight" />
+              </a>
+            )}
           </div>
 
           <BrowserFrame

@@ -50,8 +50,7 @@ export const featuredProjects = [
     ],
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'Stripe'],
     liveUrl: 'https://digital-heroes1.netlify.app/',
-    // TODO: Replace with exact Digital Heroes GitHub repository URL
-    githubUrl: 'https://github.com/aakashreddy-ui?tab=repositories',
+    githubUrl: 'https://github.com/aakashreddy-ui/digital-heroes',
   },
   {
     id: 'jayabheri-pinnacle',
@@ -75,8 +74,7 @@ export const featuredProjects = [
     ],
     stack: ['HTML', 'CSS', 'JavaScript'],
     liveUrl: 'https://jayabheri-the-pinnacle.netlify.app/',
-    // TODO: Replace with exact Jayabheri — The Pinnacle GitHub repository URL
-    githubUrl: 'https://github.com/aakashreddy-ui?tab=repositories',
+    githubUrl: 'https://github.com/aakashreddy-ui/Jayabheri-The-Pinnacle',
   },
   {
     id: 'shopsphere',
@@ -100,8 +98,8 @@ export const featuredProjects = [
     ],
     stack: ['React', 'Vite', 'CSS'],
     liveUrl: 'https://shopsphere-by-aakash.netlify.app/',
-    // TODO: Replace with exact ShopSphere GitHub repository URL
-    githubUrl: 'https://github.com/aakashreddy-ui?tab=repositories',
+    // Hidden in UI until a public repository URL is added.
+    githubUrl: '',
   },
   {
     id: 'travel-trip',
@@ -125,7 +123,6 @@ export const featuredProjects = [
     ],
     stack: ['React', 'JavaScript', 'CSS'],
     liveUrl: 'https://traveltrip-app.netlify.app/',
-    // TODO: Verify exact Travel Trip GitHub repository URL is public
     githubUrl: 'https://github.com/aakashreddy-ui/Travel-Trip-Project',
   },
 ];
@@ -140,8 +137,8 @@ export const experiments = [
     image: streamingPortfolioImage,
     imageAlt: 'Aakash Streaming Portfolio dark-mode prototype cover screen',
     liveUrl: 'https://aakash-streaming-portfolio.netlify.app/',
-    // TODO: Replace with exact Aakash Streaming Portfolio GitHub repository URL
-    githubUrl: 'https://github.com/aakashreddy-ui?tab=repositories',
+    // Hidden in UI until a public repository URL is added.
+    githubUrl: '',
   },
 ];
 

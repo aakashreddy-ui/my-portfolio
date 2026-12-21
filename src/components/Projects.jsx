@@ -21,15 +21,17 @@ function ProjectActions({ project, detailLabel, onSelect }) {
       >
         Live Site <Icon name="arrowUpRight" />
       </a>
-      <a
-        className="card-link"
-        href={project.githubUrl}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={`${project.title} GitHub repository`}
-      >
-        GitHub <Icon name="arrowUpRight" />
-      </a>
+      {project.githubUrl && (
+        <a
+          className="card-link"
+          href={project.githubUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${project.title} GitHub repository`}
+        >
+          GitHub <Icon name="arrowUpRight" />
+        </a>
+      )}
       <button
         type="button"
         className="showcase-detail-btn"
@@ -256,14 +258,16 @@ export default function Projects({ onSelectProject }) {
                 >
                   Live <Icon name="arrowUpRight" />
                 </a>
-                <a
-                  className="card-link"
-                  href={item.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub <Icon name="arrowUpRight" />
-                </a>
+                {item.githubUrl && (
+                  <a
+                    className="card-link"
+                    href={item.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    GitHub <Icon name="arrowUpRight" />
+                  </a>
+                )}
               </div>
             </article>
           ))}
