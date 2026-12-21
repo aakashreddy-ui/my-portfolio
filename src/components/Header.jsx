@@ -3,34 +3,6 @@ import { navItems } from '../data/portfolioData';
 
 const desktopNavItems = navItems.filter((item) => item.href !== '#contact');
 
-function BrandMonogram() {
-  return (
-    <svg
-      aria-hidden="true"
-      width="24"
-      height="16"
-      viewBox="0 0 24 16"
-      fill="none"
-      className="brand-svg"
-    >
-      <path
-        d="M2 14L6.2 2L10.4 14M3.5 10H8.9"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M14 14V2H18.4C20.2 2 21.4 3.1 21.4 4.9C21.4 6.6 20.3 7.7 18.6 7.8L21.6 14M14 7.8H18.3"
-        stroke="currentColor"
-        strokeWidth="1.7"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
 export default function Header({ onOpenCommand }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
@@ -100,15 +72,6 @@ export default function Header({ onOpenCommand }) {
   return (
     <header ref={headerRef} className="site-header">
       <div className="nav-pill">
-        <a
-          href="#top"
-          className="brand-mark"
-          aria-label="Aakash Reddy — Home"
-          onClick={() => setMenuOpen(false)}
-        >
-          <BrandMonogram />
-        </a>
-
         <nav aria-label="Primary navigation" className="desktop-nav">
           {desktopNavItems.map((item) => {
             const id = item.href.slice(1);

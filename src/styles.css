@@ -218,7 +218,7 @@ h3 {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 6px 6px 12px;
+  padding: 6px;
   border-radius: 9999px;
   background: rgba(16, 18, 22, 0.56);
   backdrop-filter: blur(22px) saturate(180%);
@@ -251,33 +251,15 @@ h3 {
   z-index: 1;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 9999px;
-  color: rgba(255, 255, 255, 0.9);
-  text-decoration: none;
-  flex-shrink: 0;
-  transition: color 180ms var(--ease), background 180ms var(--ease);
-}
-
-.brand-mark:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-}
-
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin: 0 4px;
+  gap: 2px;
+  margin: 0;
 }
 
 .desktop-nav a {
-  padding: 7px 13px;
+  padding: 8px 15px;
   border-radius: 9999px;
   font-family: var(--font-body);
   font-size: 0.875rem;
@@ -1437,14 +1419,12 @@ h3 {
 @media (max-width: 680px) {
   .site-header {
     top: 12px;
-    width: calc(100vw - 24px);
-    max-width: 420px;
+    width: max-content;
+    max-width: calc(100vw - 24px);
   }
 
   .nav-pill {
-    width: 100%;
-    justify-content: space-between;
-    padding: 5px 5px 5px 10px;
+    padding: 5px;
     gap: 6px;
   }
 
@@ -1500,8 +1480,9 @@ h3 {
     flex-direction: column;
     position: absolute;
     top: calc(100% + 10px);
-    left: 0;
-    right: 0;
+    left: 50%;
+    right: auto;
+    width: min(260px, calc(100vw - 32px));
     padding: 8px 18px;
     background: #0e1015;
     border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1512,7 +1493,7 @@ h3 {
     visibility: hidden;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(-6px);
+    transform: translate(-50%, -6px);
     transition: opacity 180ms var(--ease), transform 180ms var(--ease), visibility 180ms;
   }
 
@@ -1520,7 +1501,7 @@ h3 {
     visibility: visible;
     opacity: 1;
     pointer-events: auto;
-    transform: translateY(0);
+    transform: translate(-50%, 0);
   }
 
   .mobile-nav-panel a {
